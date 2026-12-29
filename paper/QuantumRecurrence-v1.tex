@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor,hyperref}
+\usepackage{url}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal,pdftitle={Quantum Recurrence and Infinite-Lattice Dephasing from a Reciprocal C19 Action},pdfauthor={Greg D. Partin}}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{\bfseries Quantum Recurrence and Infinite-Lattice Dephasing from a Reciprocal C19 Action\\[0.35em]
+\large Quantitative finite returns, exact eight-tick revival, and the fixed-window infinite-volume limit in Lean 4}
+\author{Greg D. Partin\\\small Emergent Physics Lab, Los Angeles, California, USA\\
+\small \href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 28, 2026 \quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formalize recurrence and loss of spatial overlap within the
+positive-frequency free transverse tangent of the centered reciprocal
+two-field C19 lattice action. At a strictly full-band-stable step,
+every normalized finite periodic packet returns arbitrarily late.
+An explicit finite upper bound for a return after any prescribed
+cutoff counts distinct occupied reference-relative unit roots and
+controls overlap relative to the reference mode's unit phase. The
+same balanced spectral-edge pair and interior stable step that give
+zero overlap on tick four give an exact componentwise revival on
+tick eight, up to one common unit phase. On the infinite lattice,
+the actual centered phase has an absolutely continuous pushforward
+of normalized Haar measure; Riemann--Lebesgue then gives vanishing
+spatial overlap for every continuous spectrum at a stable step.
+A separately prepared nonzero spectrum has an unnormalized overlap
+bound of $4/n$ at positive tick $n$. Conjugated, grid-normalized
+periodic samples of the same continuous spectrum converge to the
+infinite spatial overlap at each fixed tick. For nonzero initial
+infinite overlap, there is one dephasing start time such that, on
+every prescribed finite post-dephasing horizon, sufficiently large
+periodic grids have normalized amplitude below $3/4$.
+The results concern mathematical matter autocorrelation in the
+specified free tangent sector, not physical decoherence,
+detector probabilities, decay of packet mass, arbitrary nonlinear
+dynamics, or a universal dephasing rate. Exact source pins and the
+accepted LeanPool port support independent checking.
+\end{abstract}
+\noindent\textbf{Keywords:} Lean 4; formal verification; C19 lattice;
+quantum recurrence; Fourier dephasing; centered lattice dynamics;
+finite-volume approximation; spatial autocorrelation.
+\section{Question and relation to earlier work}
+The quantum recurrence theorem of Bocchieri and Loinger
+\cite{bocchieri} provides the classical context for returns of
+systems with an appropriate discrete spectrum. In an infinite
+system, spread in a continuous spectrum may instead lead to loss of
+overlap through phase cancellation. These are standard mathematical
+phenomena, not new universal laws. The question here is whether both
+appear in a single concrete discrete wave description derived from
+the same unchanged native update, and whether one can identify
+precisely the relationship between its periodic packets and its
+infinite-lattice limit.
+
+The accepted C19 periodic speed-limit development \cite{speed}
+supplies the sharp four-tick orthogonalizing pair and its actual
+spatial Parseval identity. The free-packet Ehrenfest development
+\cite{ehrenfest} supplies the infinite-lattice Fourier synthesis
+and native recurrence. The present Lean development combines these
+providers with a quantitative recurrence argument, an exact
+eight-tick revival, a native phase-measure theorem, and a controlled
+finite-grid comparison. The role of each upstream provider is
+separate: the finite torus sum is not replaced by an integral until
+the sampling limit is proved.
+
+\section{Shared native action and free transverse sector}
+At each cubic-lattice site $i$ the fields
+$\Psi_i,\chi_i\in\C^3$ evolve from two committed layers. The C19
+neighbor stencil has six faces of weight 2 and twelve edges of weight
+1 (the central site cancels in differences). Define
+\begin{align*}
+ (Lf)_i&=\sum_v w_v(f_i-f_{i+v}),&
+ \rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad
+ \rho_{\chi,i}=\norm{\chi_i}^2,\\
+ W_i&=\chi_i\times\Psi_i,& G_i&=(LW)_i,\quad H_i=(L\chi)_i.
+\end{align*}
+The C19Core v40.5 action uses $\chi_0=19$, $\kappa=19$ and equal
+kinetic weights. Its directed-bond potential convention gives the
+two reciprocal accelerations \cite{core}:
+\begin{align*}
+ A_{\Psi,i}
+ &=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+   -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}
+ &=-\left[\rho_{\Psi,i}
+      +\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+   -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i .
+\end{align*}
+For either field $q$, the native centered step is
+$q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ with coordinate step $h$.
+The action is not modified in this study.
+
+Differentiation of the simultaneous two-field step about
+$\Psi=0,\ \chi=(19,0,0)$ in transverse matter directions gives,
+componentwise,
+\begin{equation}
+ u_{n+2}=(2-h^2(361+2L))u_{n+1}-u_n.                 \label{eq:step}
+\end{equation}
+The regulator first variation vanishes for that preparation; its
+nonlinear force has not been removed. The native periodic provider
+proves the transverse derivative, the recurrence and spatial
+overlap, and the Ehrenfest provider proves the corresponding
+infinite-lattice recurrence and synthesis.
+
+With the Brillouin torus $\T^3=(\R/\Z)^3$, write
+$c_j=\cos(2\pi x_j)$ for $x\in\T^3$. The centered squared rate is
+\begin{equation}
+ K(x)=361+\lambda(x)
+ =409-8(c_0+c_1+c_2+c_0c_1+c_0c_2+c_1c_2).
+ \label{eq:symbol}
+\end{equation}
+The stencil symbol satisfies $0\leq\lambda\leq64$. Its endpoints
+are attained at the uniform mode and the checkerboard
+$x=(1/2,1/2,0)$, which both occur on a period-four grid.
+Consequently the band of squared rates is $[361,425]$.
+
+For finite periodic packets the formal hypothesis is
+\begin{equation}
+ h>0,\qquad 425h^2<4 .                                 \label{eq:band}
+\end{equation}
+For infinite packets the exact formal hypothesis
+\code{StableStep} is $h>0$ and $h^2 K(x)<4$ for every torus momentum
+$x$. Equations \eqref{eq:symbol} and \eqref{eq:band} give a
+sufficient strict full-band condition; the finite-to-infinite
+comparison explicitly assumes both predicates. Under these
+conditions the principal eigenphase satisfies
+\begin{equation}
+ \theta_h(x)=\arccos\bigl(1-h^2 K(x)/2\bigr)\in(0,\pi).
+ \label{eq:phase}
+\end{equation}
+The periodic synthesis uses $e^{+\ii\theta_h}$ and the Ehrenfest
+synthesis $e^{-\ii\theta_h}$. Lean connects the sign conventions
+through conjugation of the very same centered characteristic root.
+No continuum-time phase rule is imposed.
+
+\section{Finite periodic recurrence with an explicit bound}
+Let $P_L=(\Z/L\Z)^3$ with $L>0$, and let $J_L=P_L\times\{0,1\}$
+index spatial modes and the two transverse components.
+For complex amplitudes $a_j$ normalized by
+$\sum_{j\in J_L}|a_j|^2=1$, set
+$z_j=e^{\ii\theta_h(j)}$ and $p_j=|a_j|^2$.
+The periodic Parseval readout is
+\begin{equation}
+ C_L(n)=\frac1{L^3}\sum_{i\in P_L}\sum_{s=0}^1
+             \overline{u_{0,s}(i)}u_{n,s}(i)
+       =\sum_{j\in J_L}p_j z_j^n .                    \label{eq:periodic}
+\end{equation}
+Unit root norms preserve the modal weights. The declaration
+\code{periodic\_late\_return} states that, for every
+$\varepsilon>0$ and cutoff $N\in\N$, some $n>N$ satisfies
+$|C_L(n)-1|<\varepsilon$. Its proof derives a convergent subsequence
+of the joint finite phase orbit, chooses two sufficiently close
+samples with indices separated by more than $N$, and divides out
+the earlier unit rotations. Equation \eqref{eq:periodic} transfers
+the simultaneous phase return to the native matter overlap.
+
+The stronger quantitative declaration \code{periodic\_quantitative\_revival}
+does not impose closeness to phase 1 at the bounded return time.
+Choose any reference mode $r\in J_L$, and define the finite set
+\[
+ D=\{z_j/z_r:\ a_j\ne0\},\qquad d=|D| .
+\]
+For every positive integer $q$ and $N\in\N$, Lean proves that there
+exists $n$ with
+\begin{equation}
+ N<n\le (N+1)(2q+1)^{2d},\qquad
+ |C_L(n)-z_r^n|\le \frac2q .                         \label{eq:return}
+\end{equation}
+In particular, the reverse triangle inequality gives
+$|C_L(n)|\ge 1-2/q$. The native overlap comes within the stated
+tolerance of the reference mode's unit phase, not necessarily of
+the complex number 1. The reference mode is permitted even if it
+is unoccupied; only nonzero amplitudes contribute to $D$.
+
+The count in \eqref{eq:return} follows by placing the real and
+imaginary coordinates of each of the $d$ distinct relative roots
+in $2q+1$ cells of width at most $1/q$. There are
+$B=(2q+1)^{2d}$ joint boxes. Among $B+1$ orbit samples taken
+at ticks $(N+1)j$, $j=0,\ldots,B$, two have the same joint box.
+Their index difference $n$ exceeds $N$, and each relative root
+raised to the power $n$ differs from 1 by less than $2/q$.
+The weighted sum in \eqref{eq:periodic} gives the stated
+nonstrict tolerance. Grouping duplicate occupied roots is essential:
+this bound counts distinct phases, not all grid sites or a
+claimed uniform-in-volume recurrence time. It is a worst-case
+existence bound, not a tight recurrence-time estimate.
+
+\section{The same packet: zero at tick four, revival at tick eight}
+The accepted periodic speed-limit theorem \cite{speed} excludes
+zero normalized free matter overlap before tick four at every
+strictly stable step in \eqref{eq:band}. It also constructs a
+balanced pair on a period-four grid, with squared rates
+$K_-=361$ and $K_+=425$, in separate transverse components, and
+selects an interior step such that
+\[
+ \theta_+-\theta_-=\pi/4,\qquad
+ \theta_\pm=\arccos(1-h^2K_\pm/2).
+\]
+Its normalized overlap is
+\[
+ C_4(n)=\tfrac12(e^{\ii n\theta_-}+e^{\ii n\theta_+})
+      =e^{\ii n(\theta_-+\theta_+)/2}\cos(n\pi/8).
+\]
+At $n=4$ it vanishes. At $n=8$ the relative phase is $2\pi$,
+so both modal amplitudes are multiplied by exactly the same unit
+number $z=e^{8\ii\theta_-}$. Fourier synthesis gives the
+componentwise statement
+\begin{equation}
+ u_{8,s}(i)=z\,u_{0,s}(i)
+       \quad(i\in P_4,\ s=0,1),\qquad |z|=1 .
+ \label{eq:revival}
+\end{equation}
+The declaration \code{orthogonal\_four\_revives\_eight} supplies
+one common $h$ for both events and the single $z$ in
+\eqref{eq:revival}. Thus the conclusion concerns the full prepared
+field, not just an overlap approaching one. The event is not
+claimed for arbitrary data or a universal first-revival tick.
+The theorem selects an admissible step; it does not retune the
+step between tick four and tick eight.
+
+\section{Infinite lattice and the native phase measure}
+Let $F:\T^3\to\C$ be a continuous spectrum in the infinite
+Ehrenfest transverse sector. Let $u_n$ be the Fourier synthesis of
+$F(x)e^{-\ii n\theta_h(x)}$ on $\Z^3$. Its site recurrence is
+\eqref{eq:step}; its autocorrelation is the literal square-summable
+site pairing
+\begin{align}
+ I(n)&=\sum_{i\in\Z^3}\overline{u_0(i)}u_n(i)\notag\\
+     &=\int_{\T^3}|F(x)|^2 e^{-\ii n\theta_h(x)}\,d\mu(x),
+             \label{eq:infinite}
+\end{align}
+where $\mu$ is normalized Haar measure. In particular
+$I(0)=\sum_i |u_0(i)|^2=\int |F|^2\,d\mu$.
+A nonzero continuous spectrum yields positive initial mass.
+Vanishing of \eqref{eq:infinite} does not assert that this mass
+decays.
+
+Merely proving that $\theta_h$ is not constant is insufficient for
+dephasing. The decisive declaration \code{native\_phase\_map\_ac}
+establishes
+\begin{equation}
+ (\theta_h)_*\mu\ \ll\ da,                             \label{eq:ac}
+\end{equation}
+where $da$ is Lebesgue measure on $\R$. Here the notation means that
+every Lebesgue-null phase set has Haar-null preimage. We explain
+why this is a property of the native phase, rather than a presumed
+smooth density.
+
+Fix the two transverse Brillouin coordinates $y=(y_1,y_2)$ and vary
+the first coordinate $t\in\R/\Z$. Put
+\[
+ b(y)=1+\cos(2\pi y_1)+\cos(2\pi y_2),\qquad
+ A_h(t,y)=1-\tfrac12 h^2 K(t,y).
+\]
+The exact derivative of the phase in turns is
+\begin{equation}
+ \partial_t\theta_h(t,y)
+   =\frac{8\pi h^2\sin(2\pi t)\,b(y)}
+           {\sqrt{1-A_h(t,y)^2}} .                   \label{eq:derivative}
+\end{equation}
+The stable-step hypothesis keeps the denominator strictly positive.
+The one-dimensional cosine map sends the Haar measure to an
+absolutely continuous measure by its two monotone branches.
+It follows, using Fubini and the zero measure of singleton cosine
+values, that $b(y)\ne0$ for almost every transverse pair. On such
+a fiber the two open half intervals $(0,1/2)$ and $(1/2,1)$ have
+strictly nonzero fixed-sign derivative. Change of variables shows
+that a Lebesgue-null phase set has null preimage on each half.
+The endpoints and the exceptional fibers have measure zero, and
+Fubini gives \eqref{eq:ac}. This proof uses the actual stencil
+coefficient in \eqref{eq:derivative}; a generic nonconstant phase
+would not suffice.
+
+For a measurable, nonnegative integrable weight $w$, the finite
+weighted pushforward $(\theta_h)_*(w\mu)$ is absolutely continuous
+with respect to $(\theta_h)_*\mu$ and hence to Lebesgue measure.
+Radon--Nikodym and Riemann--Lebesgue imply
+\[
+ \int_{\T^3} w(x)e^{-\ii n\theta_h(x)}\,d\mu(x)
+   \longrightarrow 0 \quad(n\to\infty).
+\]
+This is the general integral theorem
+\code{native\_spectral\_weight\_dephases}.
+Taking $w=|F|^2$ and applying the proved Parseval identity
+\eqref{eq:infinite} yields \code{infinite\_overlap\_dephases}:
+$I(n)\to0$ for every continuous $F$ at a strictly stable step.
+Neither theorem asserts a universal decay rate.
+The source imports the Radon--Nikodym and Riemann--Lebesgue
+developments from the pinned Mathlib, rather than restating them
+as new results.
+
+\section{A quantitative, independently prepared infinite witness}
+A special continuous spectrum is chosen as
+$F(x)=\sqrt{|\partial_t\theta_h(x)|}$ with the derivative from
+\eqref{eq:derivative}. It is nonzero: for example at $t=1/4$ and
+$y=(0,0)$ the derivative is strictly positive, and continuity
+implies a neighborhood of positive spectral weight.
+For this preparation the inner integral on each half interval is
+exactly an integral of the absolute phase derivative multiplied
+by the centered phase exponential. Its derivative has a fixed
+sign on each half. The fundamental theorem of calculus turns
+each integral into a unit-phase endpoint difference divided by
+$n$, with magnitude at most $2/n$ for natural $n>0$.
+Summing the two halves and integrating over the remaining normalized
+Haar coordinates gives
+\begin{equation}
+ |I(n)|\le 4/n\qquad(n>0).                              \label{eq:rate}
+\end{equation}
+This bound is for the \emph{unnormalized} spatial overlap of that
+particular spectrum. Dividing by its nonzero mass would change
+the constant. The joint witness
+\code{native\_infinite\_dephasing\_witness} chooses the specific
+stable step $h=1/25$, proves positive initial mass, the native
+recurrence at every tick and site, and loss of overlap.
+The specially weighted spectrum and the periodic balanced pair
+are distinct preparations; they are not asserted to be the same
+history. Equation \eqref{eq:rate} is not claimed for every spectrum.
+
+\section{The finite-to-infinite bridge and escape of revivals}
+For positive integer $L$, sample the same continuous spectrum at
+$\T^3$ grid points $x_k=k/L$, $k\in P_L$. In the periodic mode
+array, put $a_{(k,0)}=F(x_k)$ in the first transverse component
+and $a_{(k,1)}=0$ in the second.
+These raw amplitudes generally do not have unit spectral mass.
+The periodic overlap used for the comparison is the conjugate
+of the native overlap divided by the number of spatial modes:
+\begin{align}
+ P_L(n)
+ &=\overline{\frac{1}{L^3}\,
+     C_L(n;\,a)}\notag\\
+ &=\frac1{L^3}\sum_{k\in P_L}|F(x_k)|^2
+     e^{-\ii n\theta_h(x_k)} .                         \label{eq:grid}
+\end{align}
+Here $C_L(n;\,a)$ denotes the literal periodic spatial readout
+in \eqref{eq:periodic} for the raw amplitude array, without
+its unit-mass assumption. The additional factor $1/L^3$ in
+\eqref{eq:grid} is spectral grid quadrature, not a second
+spatial-overlap convention. The conjugation aligns the two
+Fourier signs. Lean proves equality of the finite and infinite
+squared rates at each grid momentum.
+
+At every fixed $n$, the integrand in \eqref{eq:infinite} is
+continuous on the compact torus. Haar quadrature converges.
+The proof translates the finite grid average by an arbitrary
+torus shift, splits the shift into a grid translation and a
+subcell shift at distance at most $1/L$, reindexes the grid
+translation, bounds the residual difference uniformly by uniform
+continuity, and integrates over Haar measure.
+This proves \code{sampled\_overlap\_tendsto}:
+\begin{equation}
+ P_L(n)\longrightarrow I(n)\quad(L\to\infty)
+ \quad\text{for each fixed }n.
+ \label{eq:limit}
+\end{equation}
+A finite union of the eventual estimates proves convergence
+uniformly over the integer ticks $0,\ldots,H$ for every fixed
+finite horizon $H$.
+
+If $I(0)\ne0$, then $P_L(0)\ne0$ for all sufficiently large $L$.
+Normalize each by its own initial mass:
+$R_L(n)=P_L(n)/P_L(0)$ and $R_\infty(n)=I(n)/I(0)$.
+The limit $R_\infty(n)\to0$ gives a start tick $T$ after which
+$|R_\infty(n)|<1/2$. For every fixed finite horizon $H$,
+the normalized comparison error is eventually less than $1/4$
+at every tick $n\le H$. Thus
+\begin{equation}
+ \exists T\in\N\ \forall H\in\N\
+ \exists L_0\ \forall L\ge L_0\
+ \forall n\in[T,H]\cap\N:\quad |R_L(n)|<3/4 .
+ \label{eq:escape}
+\end{equation}
+The Lean statement \code{sampled\_revival\_escapes} uses positive
+periods of the form $L+1$, equivalently all sufficiently large
+positive periods. The crucial quantifier order is that $T$ is
+chosen once for the spectrum and stable step, while the required
+period may depend on the chosen finite horizon $H$.
+The theorem excludes near-unit revival on each such post-dephasing
+window for sufficiently large grids. It does not assert decay
+on any particular finite grid for all time, monotonicity across
+grid sizes, or convergence on a horizon that grows with the grid.
+For every sufficiently fine fixed grid with nonzero mass the
+normalized finite periodic packet still obeys the return theorem.
+The two conclusions are compatible because their limits and
+quantifiers are different.
+
+\section{Checked statements, references and scope}
+The accepted project card names the following five main results,
+all in namespace \code{C19Recurrence}. Additional declarations
+establish the phase measure, special witness, and underlying transfers.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.52\linewidth}p{0.43\linewidth}@{}}
+\toprule
+Main declaration & Exact role \\
+\midrule
+\code{periodic\_quantitative\_revival} & Eq.~\eqref{eq:return}; phase-aligned return bound \\
+\code{orthogonal\_four\_revives\_eight} & One stable step, tick four zero, tick eight identity \\
+\code{infinite\_overlap\_dephases} & Eq.~\eqref{eq:infinite} tends to zero for continuous spectra \\
+\code{sampled\_overlap\_tendsto} & Eq.~\eqref{eq:limit}; dimensional grid factor and conjugation \\
+\code{sampled\_revival\_escapes} & Eq.~\eqref{eq:escape}; post-dephasing finite horizon threshold \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The immutable owner proof is
+\href{https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/7694e1138e22cc9a1cb4679e0617f6d92a237369}{7694e1138e22cc9a1cb4679e0617f6d92a237369}.
+Its Lean toolchain is 4.36.0 and its direct provider pins are:
+\begin{itemize}
+ \item \href{https://github.com/gpartin/C19Core/tree/c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7}{C19Core c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7}.
+ \item \href{https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09}{Speed-limit b1d48f215dc5f649bb2c41dc993bbb6c33948c09}.
+ \item \href{https://github.com/gpartin/LeanEhrenfestDerivation/tree/049346ea26f5c6586df445a10e1ab30d898239d9}{Ehrenfest 049346ea26f5c6586df445a10e1ab30d898239d9}.
+\end{itemize}
+The source includes \code{lake-manifest.json};
+run \code{python -X utf8 verify.py} from the pinned checkout in
+the compatible toolchain. The independently hosted LeanPool port
+was accepted in \href{https://github.com/LeanPool/lean-pool/pull/1747}{PR \#1747},
+at merge
+\href{https://github.com/LeanPool/lean-pool/tree/a2e60558956de285c7ee8f2ca9de5902e7717ca2/LeanPool/C19QuantumRecurrence}{a2e60558956de285c7ee8f2ca9de5902e7717ca2}.
+The verified project card records the stability conditions and
+the actual statements; the port reuses the prior periodic
+speed-limit and Ehrenfest formalizations. No numerical simulation
+is needed for these mathematical claims.
+
+\textbf{Limitations.} These results concern the free transverse
+tangent and complex spatial matter autocorrelation. They do not
+prove physical decoherence, environment-induced collapse, detector
+frequencies, loss of total packet mass, an arbitrary nonlinear
+return or dephasing theorem, an SI-calibrated physical time,
+or a universal quantitative decay law for continuous spectra.
+The finite recurrence bound may grow rapidly with distinct
+occupied roots. The bridge is a fixed-window convergence result,
+not a coupled long-time/large-volume limit.
+
+\textbf{Availability, disclosure and license.}
+The owner Lean source retains the MIT license. This manuscript is
+CC BY-NC-ND 4.0. Greg D. Partin directed the research;
+AI-assisted drafting, formalization, verification and downstream
+port used ChatGPT/Codex; exact model versions were not recorded.
+Lean establishes the stated model consequences, not empirical
+validation or independent journal peer review.
+
+\begin{thebibliography}{9}
+\bibitem{bocchieri} P. Bocchieri and A. Loinger,
+Quantum Recurrence Theorem, \emph{Physical Review} 107 (1957), 337--338.
+\href{https://doi.org/10.1103/PhysRev.107.337}{doi:10.1103/PhysRev.107.337}.
+\bibitem{speed} G. D. Partin, \emph{The Sharp Four-Tick
+Mandelstam-Tamm Limit on a Periodic C19 Lattice},
+v1.0 (2026). \href{https://doi.org/10.5281/zenodo.25738000}{doi:10.5281/zenodo.25738000}.
+Accepted LeanPool \href{https://github.com/LeanPool/lean-pool/pull/1736}{PR \#1736}.
+\bibitem{ehrenfest} G. D. Partin, \emph{Free-Packet Ehrenfest
+Dynamics from a Two-Field C19 Lattice Action: Exact Centroid Motion
+and Quantitative Long-Wave Bounds}, v1.0 (2026).
+\href{https://doi.org/10.5281/zenodo.25671202}{doi:10.5281/zenodo.25671202}.
+Accepted LeanPool \href{https://github.com/LeanPool/lean-pool/pull/1583}{PR \#1583}.
+\bibitem{core} G. D. Partin, \emph{C19Core: Variational Dynamics,
+Conservation, and Controlled Long-Wave Approximation for a Reciprocal
+Two-Field Lattice}, v1.1 (2026).
+\href{https://doi.org/10.5281/zenodo.25694933}{doi:10.5281/zenodo.25694933}.
+\end{thebibliography}
+\end{document}
