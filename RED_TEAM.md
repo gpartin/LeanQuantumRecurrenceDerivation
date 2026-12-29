@@ -7,3 +7,12 @@
 - **Proof discipline.** The packet is prepared by its declared spectral amplitude. The subsequent update is the existing Ehrenfest recurrence. Discrete tick sums, complex phase, normalization, and recurrence are checked by Lean without simulation or matrix approximation.
 
 The release audit built all production targets and checked every compiled declaration in the six owned modules. The headline results depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+
+
+## General recurrence and finite-to-infinite extension
+
+- **Exceptional slices.** A nonconstant phase by itself does not imply decay. The proof establishes Haar almost-everywhere nonflat first-axis slices using the true cosine distribution, then transports null sets through the native phase. The two endpoints and the mid-turn have Haar measure zero. The strict stable-step condition keeps the arccos derivative finite.
+- **Uniform versus quantitative dephasing.** Riemann–Lebesgue proves ordinary decay for integrable nonnegative spectral weights, and Parseval identifies it with actual site overlap for continuous spectra. The earlier explicit inverse-tick rate still applies only to its specially prepared spectrum.
+- **Recurrence tolerance and time.** Pigeonhole samples start out separated by the prescribed minimum tick plus one. The bound counts distinct roots on nonzero amplitudes after a common reference phase is divided out. It concerns phase-aligned overlap, and can grow exponentially with the number of distinct occupied roots.
+- **Same spectrum and finite horizons.** Periodic and infinite squared rates agree at each grid sample. Their Fourier signs are opposite, so the comparison conjugates the finite spatial overlap. The Haar quadrature proof compares grid shifts using an explicit covering and preserves the exact finite-grid normalization. Escape of a near revival holds after a single dephasing start time, for each prescribed finite horizon as the grid grows. The theorem supplies no monotonicity in grid size and no growing-horizon convergence rate.
+- **Submission prerequisite.** The standalone port reuses the periodic proof from LeanPool PR #1736. The owner proof can be checked at the pinned provider revision while acceptance of that provider in official main is pending.

@@ -27,3 +27,10 @@ run_cmd do
 #print axioms C19Recurrence.infinite_overlap_bound
 #print axioms C19Recurrence.infinite_overlap_tendsto_zero
 #print axioms C19Recurrence.native_infinite_dephasing_witness
+#print axioms C19Recurrence.native_phase_map_ac
+#print axioms C19Recurrence.native_spectral_weight_dephases
+#print axioms C19Recurrence.infinite_overlap_dephases
+#print axioms C19Recurrence.periodic_quantitative_revival
+#print axioms C19Recurrence.torus_grid_tendsto
+#print axioms C19Recurrence.sampled_overlap_tendsto
+#print axioms C19Recurrence.sampled_revival_escapes
