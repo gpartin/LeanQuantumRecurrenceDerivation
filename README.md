@@ -14,7 +14,16 @@ Lean verifies three consequences of the free transverse tangent of the unchanged
 | Quantitative infinite overlap decay | `C19Recurrence.infinite_overlap_bound` |
 | Joint infinite-lattice witness | `C19Recurrence.native_infinite_dephasing_witness` |
 
-The observable is a dimensionless spatial overlap of matter fields. Time is an integer coordinate tick. The result concerns the free action-derived tangent and one explicitly prepared infinite-lattice packet. The full nonlinear two-field dynamics and general scattering are outside its scope. No simulations, external measurement rule or fitted terms are used.
+The general extension establishes three related results.
+
+| Result | Lean declaration |
+| --- | --- |
+| Ordinary dephasing for every continuous infinite-lattice spectrum at a strictly stable step | `C19Recurrence.infinite_overlap_dephases` |
+| Explicit finite recurrence bound using the distinct occupied relative phases | `C19Recurrence.periodic_quantitative_revival` |
+| Fixed-tick convergence of the same spectrum sampled on larger periodic lattices | `C19Recurrence.sampled_overlap_tendsto` |
+| Escape of near-unit overlaps beyond each finite horizon after dephasing | `C19Recurrence.sampled_revival_escapes` |
+
+The observable is a dimensionless spatial overlap of matter fields at integer coordinate ticks. All results concern the free transverse tangent derived from the action. The explicit inverse-tick decay bound applies to the specially weighted witness above. The general theorem provides decay without a universal rate. The derivation uses no simulations, external measurement rule or fitted terms.
 
 ## Reproduce
 

@@ -21,3 +21,11 @@ The readout is spatial matter overlap of the free derived sector. It is
 neither an operational detector probability nor a statement about the full
 nonlinear evolution. The live native update enters through its first variation.
 All checks are analytical Lean proofs.
+
+## General recurrence and dephasing extension
+
+1. Reuse `angle_fiber_derivative` and `timeRoot_eq_angle` at owner release `ccf798703bb7ae84781caf6db914337ca4202e9f`. Prove that Lebesgue-null phase sets have Haar-null preimages. Use the one-dimensional Jacobian on the two monotone halves of each nonflat fiber, then Fubini. Riemann–Lebesgue applies to the pushforward of every integrable spectral weight, with the native site autocorrelation supplied by Ehrenfest Parseval. The transverse tangent and both provider pins stay unchanged.
+2. Keep the unbounded-existence theorem and add a finite-box pigeonhole bound on the distinct occupied relative phases, allowing any prescribed minimum tick.
+3. Compare periodic samples against the infinite torus integral at each fixed tick. Translate the grid by any torus shift and reindex its lattice part. Uniform continuity controls the remaining subcell shift, and the Haar integral averages the translated grids. Use the literal periodic and infinite Parseval readouts and the verified sign conversion. A finite union of the fixed-tick convergence statements excludes near-unit overlap on every prescribed finite interval after dephasing.
+
+The strict stability interval and free transverse scope are gates for every claim. Absolute continuity must be derived from the actual phase, and the finite/infinite bridge must use the same normalized spectrum. No simulations, postulate-based time evolution, or fitted constants.
