@@ -51,7 +51,7 @@ private theorem tau_packet_root_norm (L : ℕ) [NeZero L] {h : ℝ} (hs : Stable
 phase group, without a fitted root or prescribed continuum frequency. -/
 def nativeCircleTuple (L : ℕ) [NeZero L] {h : ℝ} (hs : StableBand h) :
     PacketMode L → Circle := fun j =>
-  ⟨harmonicPhaseStep h (packetRates L j), Metric.mem_sphere_zero_iff_norm.2
+  ⟨harmonicPhaseStep h (packetRates L j), mem_sphere_zero_iff_norm.2
     (tau_packet_root_norm L hs j)⟩
 
 private theorem tau_character_norm (L : ℕ) [NeZero L] (k x : PeriodicCubicSite L) :
