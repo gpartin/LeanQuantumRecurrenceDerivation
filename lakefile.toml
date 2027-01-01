@@ -18,3 +18,8 @@ rev = "7135d81a17b7de38b225460d8df198ad1e6d0669"
 name = "LeanEhrenfestDerivation"
 git = "https://github.com/gpartin/LeanEhrenfestDerivation.git"
 rev = "2eb46302bfcd9a310312a8da2253eae2bb25d1e1"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
