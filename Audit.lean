@@ -34,3 +34,12 @@ run_cmd do
 #print axioms C19Recurrence.torus_grid_tendsto
 #print axioms C19Recurrence.sampled_overlap_tendsto
 #print axioms C19Recurrence.sampled_revival_escapes
+
+#check C19Recurrence.tau_uniform_phase_return
+#print axioms C19Recurrence.tau_uniform_phase_return
+#check C19Recurrence.packet_return_readout
+#print axioms C19Recurrence.packet_return_readout
+#check C19Recurrence.tau_uniform_native_return
+#print axioms C19Recurrence.tau_uniform_native_return
+#check C19Recurrence.tau_edge_return_witness
+#print axioms C19Recurrence.tau_edge_return_witness
